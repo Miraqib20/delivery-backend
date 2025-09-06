@@ -1,4 +1,4 @@
-Delivery-Partner-API-Backend
+Delivery Partner API Backend
 
 Overview
 This is a Node.js + Express + MongoDB backend for a Delivery Partner system. It manages partners, orders, earnings, and payments with JWT authentication.
@@ -20,7 +20,8 @@ Tech Stack
 Setup
 
 Clone the repository
-git clone
+git clone https://github.com/yourusername/delivery-backend.git
+
 cd delivery-backend
 
 Install dependencies
@@ -44,38 +45,52 @@ models/ → Mongoose models
 middleware/ → authentication middleware
 utils/ → order generator
 
-API Endpoints
+API Documentation
+
+Authentication
+All protected routes require the Authorization header:
+Authorization: Bearer <your_token>
 
 Partner APIs
 POST /partner/register → Register a new partner
-POST /partner/login → Login and receive JWT
-GET /partner/profile → Fetch logged-in partner profile
-PUT /partner/status → Update partner availability
-PUT /partner/location → Update current location
+POST /partner/login → Login partner and receive JWT
+GET /partner/profile → Get logged-in partner profile
+PUT /partner/status → Update partner availability (online/offline)
+PUT /partner/location → Update current location (lat/lng)
 
 Order APIs
-GET /orders/available → List unassigned orders
-POST /orders/:id/accept → Accept order
-PUT /orders/:id/status → Update status (picked/delivered)
-GET /orders/my-orders → View partner’s assigned orders
+GET /orders/available → Fetch unassigned (pending) orders
+POST /orders/:id/accept → Accept an order (assigns it to logged-in partner)
+PUT /orders/:id/status → Update order status (picked / delivered)
+GET /orders/my-orders → Fetch all orders assigned to the logged-in partner
 
 Earnings APIs
-GET /earnings/today → Fetch today’s earnings summary
+GET /earnings/today → Get today’s total earnings summary
 GET /earnings/history → Fetch historical earnings
 
 Models
-
 Partner → name, email, passwordHash, phone, status, location
-Order → customer details, addresses, value, status, assignedPartnerId
+Order → customer details, pickup/delivery addresses, value, status, assignedPartnerId
 Payment → partnerId, orderId, baseAmount, bonusAmount, totalAmount, deliveryTime
 
 Example Flow
 
-Register or login to obtain JWT
+Register or login partner → obtain JWT
 
-Fetch available orders
+Fetch available orders → choose one
 
-Accept an order → it is assigned to you
+Accept the order → it becomes assigned
 
-Deliver the order → payment is auto-created
-Check earnings via today/history endpoint
+Update order status to delivered → triggers payment creation
+
+Check today’s earnings or history
+
+Deployment
+Free hosting options include Render, Railway, and Cyclic.
+
+Deliverables
+• Public GitHub repository
+• API documentation (this file)
+• Demo data (via seeding or generator)
+• Postman collection (optional)
+• Logging and validation (optional)
